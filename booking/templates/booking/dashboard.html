@@ -1,0 +1,253 @@
+{% extends "booking/base.html" %}
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <!-- Pending Appointments (Unassigned) -->
+        <div class="dashboard-card mb-5">
+            <h2 class="dashboard-title">Pending Appointments</h2>
+            <p class="dashboard-subtitle">All pending requests across all dates</p>
+            <div class="table-responsive">
+                <table class="table dashboard-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in pending_appointments %}
+                        <tr>
+                            <td>{{ appt.date }}</td>
+                            <td>{{ appt.time }}</td>
+                            <td>{{ appt.customer.username }}</td>
+                            <td>{{ appt.service.name }}</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a href="{% url 'update_status' appt.id 'approved' %}"
+                                        class="btn dashboard-btn-approve">Approve</a>
+                                    <a href="{% url 'update_status' appt.id 'rejected' %}"
+                                        class="btn dashboard-btn-reject">Reject</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="no-appointments">
+                                <div class="py-5 text-center text-muted">
+                                    <i class="fa-regular fa-calendar-xmark mb-3 d-block" style="font-size: 3rem;"></i>
+                                    <span>No pending appointments.</span>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- My Assigned Appointments -->
+        <div class="dashboard-card">
+            <h2 class="dashboard-title">My Assigned Appointments</h2>
+            <p class="dashboard-subtitle">Appointments you have approved</p>
+            <div class="table-responsive">
+                <table class="table dashboard-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in my_appointments %}
+                        <tr>
+                            <td>{{ appt.date }}</td>
+                            <td>{{ appt.time }}</td>
+                            <td>{{ appt.customer.username }}</td>
+                            <td>{{ appt.service.name }}</td>
+                            <td>
+                                <span class="status-badge status-approved">{{ appt.get_status_display }}</span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="no-appointments">
+                                <div class="py-5 text-center text-muted">
+                                    <i class="fa-regular fa-calendar-xmark mb-3 d-block" style="font-size: 3rem;"></i>
+                                    <span>No appointments assigned to you yet.</span>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .dashboard-section {
+        padding: 80px 0 120px;
+        min-height: 85vh;
+        background: #0a0a0c;
+    }
+
+    .dashboard-card {
+        background: #121215;
+        border: 1px solid rgba(197, 160, 89, 0.12);
+        border-radius: 4px;
+        padding: 50px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        margin-bottom: 40px;
+    }
+
+    .dashboard-title {
+        font-family: 'Cinzel', serif;
+        font-size: 36px;
+        color: #f3f3f4;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-subtitle {
+        color: #c5a059;
+        font-size: 16px;
+        margin-bottom: 0;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    /* Dark tables */
+    .dashboard-table {
+        color: #f3f3f4 !important;
+        border-collapse: separate;
+        border-spacing: 0 12px;
+        margin-top: 15px;
+    }
+
+    .dashboard-table th {
+        font-family: 'Cinzel', serif;
+        color: #c5a059 !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 12px;
+        border-bottom: 2px solid rgba(197, 160, 89, 0.2) !important;
+        padding: 16px 20px;
+        font-weight: 600;
+    }
+
+    .dashboard-table td {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.01);
+        border-top: 1px solid rgba(197, 160, 89, 0.06) !important;
+        border-bottom: 1px solid rgba(197, 160, 89, 0.06) !important;
+        font-family: 'Outfit', sans-serif;
+        color: #f3f3f4;
+    }
+
+    .dashboard-table tbody tr {
+        transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dashboard-table tbody tr:hover {
+        background: rgba(197, 160, 89, 0.02);
+    }
+
+    /* Status badges */
+    .status-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .status-approved {
+        background: rgba(40, 167, 69, 0.08);
+        color: #28a745;
+        border: 1px solid rgba(40, 167, 69, 0.25);
+    }
+
+    .status-rejected {
+        background: rgba(220, 53, 69, 0.08);
+        color: #dc3545;
+        border: 1px solid rgba(220, 53, 69, 0.25);
+    }
+
+    .status-pending {
+        background: rgba(197, 160, 89, 0.08);
+        color: #c5a059;
+        border: 1px solid rgba(197, 160, 89, 0.25);
+    }
+
+    /* Buttons */
+    .dashboard-btn-approve {
+        background: linear-gradient(135deg, #c5a059, #e5c385);
+        color: #0a0a0c;
+        border: none;
+        padding: 8px 16px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+
+    .dashboard-btn-approve:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+        color: #0a0a0c;
+    }
+
+    .dashboard-btn-reject {
+        background: transparent;
+        color: #dc3545;
+        border: 1px solid rgba(220, 53, 69, 0.4);
+        padding: 8px 16px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+
+    .dashboard-btn-reject:hover {
+        background: rgba(220, 53, 69, 0.08);
+        border-color: #dc3545;
+        color: #dc3545;
+    }
+
+    .action-done {
+        font-size: 12px;
+        color: rgba(243, 243, 244, 0.4);
+        font-style: italic;
+    }
+
+    .no-appointments {
+        background: transparent !important;
+        border: none !important;
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-card {
+            padding: 30px 20px;
+        }
+
+        .dashboard-title {
+            font-size: 28px;
+        }
+    }
+</style>
+{% endblock %}

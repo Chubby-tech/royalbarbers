@@ -1,0 +1,613 @@
+{% extends "booking/base.html" %}
+{% block content %}
+<div class="container py-5">
+
+    <!-- Step indicator -->
+    <div class="step-indicator" id="step-indicator">
+        <div class="step active" id="step1-dot"><span>1</span> Service</div>
+        <div class="step-line" id="step-line1"></div>
+        <div class="step" id="step2-dot"><span>2</span> Date & Time</div>
+        <div class="step-line" id="step-line2"></div>
+        <div class="step" id="step3-dot"><span>3</span> Confirm</div>
+    </div>
+
+    <!-- Selected service summary (hidden by default, shown after pick) -->
+    <div id="selected-summary" class="selected-summary" style="display: none;">
+        <div class="summary-inner">
+            <div class="summary-left">
+                <span class="summary-icon">✂️</span>
+                <div>
+                    <strong id="summary-name"></strong>
+                    <span class="summary-meta" id="summary-meta"></span>
+                </div>
+            </div>
+            <button type="button" class="change-btn" id="change-service-btn">Change</button>
+        </div>
+    </div>
+
+    <!-- Step 1: Service Selection -->
+    <div id="step-service">
+        <h2 class="section-title mb-4">Select a Service</h2>
+        <div class="row g-4" id="service-grid">
+            {% for item in services_with_availability %}
+            <div class="col-md-4 col-lg-3">
+                <div class="card service-card h-100 cursor-pointer"
+                     data-service-id="{{ item.service.id }}"
+                     data-service-name="{{ item.service.name }}"
+                     data-service-duration="{{ item.service.duration }}"
+                     data-service-price="{{ item.service.price }}">
+                    {% if item.service.image_url %}
+                    <img src="{{ item.service.image_url }}" class="card-img-top" alt="{{ item.service.name }}"
+                        style="height: 160px; object-fit: cover; border-radius: 20px 20px 0 0;">
+                    {% else %}
+                    <div
+                        style="height: 160px; background: #2a2a2a; display: flex; align-items: center; justify-content: center; border-radius: 20px 20px 0 0;">
+                        <span style="font-size: 2rem;">✂️</span>
+                    </div>
+                    {% endif %}
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-white">{{ item.service.name }}</h5>
+                        <p class="service-info small">⏱ {{ item.service.duration }} min · ₦{{ item.service.price }}</p>
+                        {% if item.available_today %}
+                        <span class="badge bg-success">Available Today</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Not Available Today</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Step 2: Date & Time (hidden until service selected) -->
+    <div id="booking-area" style="display: none;">
+        <h2 class="section-title mb-4">Choose Date & Time</h2>
+        <div class="booking-box">
+            <form method="post" id="booking-form" novalidate>
+                {% csrf_token %}
+                <input type="hidden" name="service" id="id_service" value="">
+                <input type="hidden" name="date" id="id_date" value="{{ chosen_date.isoformat }}">
+
+                <!-- Custom Calendar -->
+                <div class="calendar-section">
+                    <label class="form-label fw-bold text-gold mb-3" style="font-size: 1.1rem;">📅 Pick a Date</label>
+                    <div class="custom-calendar" id="custom-calendar">
+                        <div class="cal-header">
+                            <button type="button" class="cal-nav" id="cal-prev">‹</button>
+                            <span class="cal-month" id="cal-month-label"></span>
+                            <button type="button" class="cal-nav" id="cal-next">›</button>
+                        </div>
+                        <div class="cal-weekdays">
+                            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                        </div>
+                        <div class="cal-grid" id="cal-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Time Slots -->
+                <div class="time-section mt-4" id="time-section" style="display: none;">
+                    <h5 class="text-gold mb-3">⏰ Available Times for <span id="date-display">{{ chosen_date }}</span></h5>
+                    <div id="time-slots-container">
+                        {% if available_slots %}
+                        <div class="row g-3">
+                            {% for slot in available_slots %}
+                            <div class="col-4 col-md-3">
+                                <button type="button" class="time-slot-btn {% if slot.booked %}booked{% endif %}"
+                                    data-time="{{ slot.time }}" {% if slot.booked %}disabled{% endif %}
+                                    onclick="selectTime(this, '{{ slot.time }}')">
+                                    {{ slot.time }}
+                                </button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <input type="hidden" name="time" id="id_time" required>
+                        {% else %}
+                        <p class="text-muted">Select a date to see available times.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn mt-4" id="confirm-btn" style="display: none;">
+                    ✅ Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Step indicator */
+    .step-indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        margin-bottom: 40px;
+    }
+    .step-indicator .step {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255,255,255,0.35);
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: color 0.4s;
+    }
+    .step-indicator .step.active {
+        color: #d4af37;
+    }
+    .step-indicator .step.done {
+        color: #4ade80;
+    }
+    .step-indicator .step span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        border: 2px solid rgba(255,255,255,0.15);
+        font-size: 0.85rem;
+        transition: 0.4s;
+    }
+    .step-indicator .step.active span {
+        background: rgba(212,175,55,0.2);
+        border-color: #d4af37;
+        color: #d4af37;
+    }
+    .step-indicator .step.done span {
+        background: rgba(74,222,128,0.2);
+        border-color: #4ade80;
+        color: #4ade80;
+    }
+    .step-line {
+        width: 60px;
+        height: 2px;
+        background: rgba(255,255,255,0.1);
+        margin: 0 12px;
+        transition: background 0.4s;
+    }
+    .step-line.done {
+        background: #4ade80;
+    }
+
+    /* Selected service summary bar */
+    .selected-summary {
+        margin-bottom: 30px;
+        animation: slideDown 0.4s ease;
+    }
+    .summary-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        background: rgba(212,175,55,0.1);
+        border: 1px solid rgba(212,175,55,0.3);
+        border-radius: 16px;
+        backdrop-filter: blur(10px);
+    }
+    .summary-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .summary-icon {
+        font-size: 1.5rem;
+    }
+    .summary-left strong {
+        color: white;
+        font-size: 1.05rem;
+        display: block;
+    }
+    .summary-meta {
+        color: rgba(255,255,255,0.6);
+        font-size: 0.85rem;
+    }
+    .change-btn {
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.2);
+        color: #d4af37;
+        padding: 6px 18px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: 0.3s;
+    }
+    .change-btn:hover {
+        background: rgba(212,175,55,0.15);
+        border-color: #d4af37;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Service cards */
+    .cursor-pointer { cursor: pointer; }
+    .service-info {
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 500;
+    }
+    .service-card.selected {
+        border: 2px solid #d4af37;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        transform: scale(1.02);
+    }
+
+    /* Fade transitions for step switching */
+    #step-service {
+        transition: opacity 0.4s ease, max-height 0.5s ease;
+        overflow: hidden;
+    }
+    #step-service.collapsed {
+        opacity: 0;
+        max-height: 0 !important;
+        margin: 0;
+        padding: 0;
+        pointer-events: none;
+    }
+    #booking-area {
+        animation: fadeUp 0.5s ease;
+    }
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Calendar */
+    .custom-calendar {
+        max-width: 420px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: 24px;
+        margin: 0 auto;
+    }
+    .cal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+    }
+    .cal-month {
+        color: white;
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: 0.5px;
+    }
+    .cal-nav {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        color: white;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        font-size: 1.3rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+    }
+    .cal-nav:hover {
+        background: rgba(212,175,55,0.2);
+        border-color: #d4af37;
+        color: #d4af37;
+    }
+    .cal-weekdays {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .cal-weekdays span {
+        color: rgba(255,255,255,0.4);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+    }
+    .cal-day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: 0.3s;
+        color: white;
+        background: transparent;
+        border: 2px solid transparent;
+        position: relative;
+    }
+    .cal-day:hover:not(.disabled):not(.empty) {
+        background: rgba(212,175,55,0.15);
+        border-color: rgba(212,175,55,0.4);
+    }
+    .cal-day.today {
+        background: rgba(255,255,255,0.08);
+        border-color: rgba(255,255,255,0.2);
+    }
+    .cal-day.today::after {
+        content: '';
+        position: absolute;
+        bottom: 4px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #d4af37;
+    }
+    .cal-day.selected-date {
+        background: #d4af37 !important;
+        color: black !important;
+        border-color: #d4af37 !important;
+        box-shadow: 0 0 15px rgba(212,175,55,0.4);
+    }
+    .cal-day.disabled {
+        color: rgba(255,255,255,0.15);
+        cursor: not-allowed;
+    }
+    .cal-day.empty {
+        cursor: default;
+    }
+
+    /* Time slots */
+    .time-slot-btn {
+        width: 100%;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        color: white;
+        font-weight: 600;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+    .time-slot-btn:hover:not(.booked) {
+        background: rgba(212, 175, 55, 0.2);
+        border-color: #d4af37;
+    }
+    .time-slot-btn.selected {
+        background: #d4af37;
+        color: black;
+        border-color: #d4af37;
+    }
+    .time-slot-btn.booked {
+        background: rgba(255, 0, 0, 0.15);
+        color: #888;
+        cursor: not-allowed;
+        border-color: transparent;
+    }
+
+    .text-gold { color: #d4af37; }
+    #date-display { color: #d4af37; font-weight: bold; }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+        .step-indicator { gap: 0; font-size: 0.8rem; }
+        .step-line { width: 30px; margin: 0 6px; }
+        .summary-inner { flex-direction: column; gap: 12px; text-align: center; }
+        .summary-left { flex-direction: column; }
+        .custom-calendar { padding: 16px; }
+    }
+</style>
+
+<script>
+    let selectedServiceId = null;
+    let selectedServiceName = '';
+    let calYear, calMonth;
+
+    // Today's date info for the calendar
+    const TODAY = new Date();
+    const TODAY_STR = TODAY.getFullYear() + '-' +
+        String(TODAY.getMonth() + 1).padStart(2, '0') + '-' +
+        String(TODAY.getDate()).padStart(2, '0');
+
+    // The date chosen (from URL or today)
+    const CHOSEN_DATE_STR = '{{ chosen_date.isoformat }}' || TODAY_STR;
+    const chosenParts = CHOSEN_DATE_STR.split('-');
+
+    // Initialize calendar to the chosen month
+    calYear = parseInt(chosenParts[0]);
+    calMonth = parseInt(chosenParts[1]) - 1; // JS months are 0-indexed
+
+    function selectService(card, serviceId, skipReload) {
+        // Highlight card
+        document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedServiceId = serviceId;
+        selectedServiceName = card.dataset.serviceName;
+
+        // Set hidden input
+        document.getElementById('id_service').value = serviceId;
+
+        // Update summary bar
+        document.getElementById('summary-name').textContent = card.dataset.serviceName;
+        document.getElementById('summary-meta').textContent =
+            '⏱ ' + card.dataset.serviceDuration + ' min · ₦' + card.dataset.servicePrice;
+
+        // Collapse service grid, show summary + booking area
+        document.getElementById('step-service').classList.add('collapsed');
+        document.getElementById('selected-summary').style.display = 'block';
+        document.getElementById('booking-area').style.display = 'block';
+
+        // Update step indicator
+        document.getElementById('step1-dot').classList.remove('active');
+        document.getElementById('step1-dot').classList.add('done');
+        document.getElementById('step-line1').classList.add('done');
+        document.getElementById('step2-dot').classList.add('active');
+
+        // Scroll to top of booking area
+        if (skipReload) {
+            setTimeout(function () {
+                document.getElementById('selected-summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 150);
+        }
+
+        // If already have time slots (from URL reload), show the time section
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('date')) {
+            document.getElementById('time-section').style.display = 'block';
+        }
+    }
+
+    // Change service — uncollapse the grid
+    function changeService() {
+        document.getElementById('step-service').classList.remove('collapsed');
+        document.getElementById('selected-summary').style.display = 'none';
+        document.getElementById('booking-area').style.display = 'none';
+        document.getElementById('confirm-btn').style.display = 'none';
+
+        // Reset step indicator
+        document.getElementById('step1-dot').classList.add('active');
+        document.getElementById('step1-dot').classList.remove('done');
+        document.getElementById('step-line1').classList.remove('done');
+        document.getElementById('step2-dot').classList.remove('active');
+
+        selectedServiceId = null;
+
+        // Scroll back up
+        setTimeout(function () {
+            document.getElementById('step-indicator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+    }
+
+    // ─── Custom Calendar ────────────────────────────────────────
+    function renderCalendar() {
+        const monthNames = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+        document.getElementById('cal-month-label').textContent = monthNames[calMonth] + ' ' + calYear;
+
+        const grid = document.getElementById('cal-grid');
+        grid.innerHTML = '';
+
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+        // Empty cells before the 1st
+        for (let i = 0; i < firstDay; i++) {
+            const empty = document.createElement('div');
+            empty.className = 'cal-day empty';
+            grid.appendChild(empty);
+        }
+
+        // Get currently selected date from hidden input
+        const currentSelected = document.getElementById('id_date').value;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const dayEl = document.createElement('div');
+            dayEl.className = 'cal-day';
+            dayEl.textContent = d;
+
+            const dateStr = calYear + '-' +
+                String(calMonth + 1).padStart(2, '0') + '-' +
+                String(d).padStart(2, '0');
+
+            // Disable past dates
+            if (dateStr < TODAY_STR) {
+                dayEl.classList.add('disabled');
+            } else {
+                // Highlight today
+                if (dateStr === TODAY_STR) {
+                    dayEl.classList.add('today');
+                }
+                // Highlight selected date
+                if (dateStr === currentSelected) {
+                    dayEl.classList.add('selected-date');
+                }
+
+                dayEl.addEventListener('click', function () {
+                    selectDate(dateStr);
+                });
+            }
+
+            grid.appendChild(dayEl);
+        }
+    }
+
+    function selectDate(dateStr) {
+        document.getElementById('id_date').value = dateStr;
+
+        // Format display date
+        const parts = dateStr.split('-');
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const displayDate = monthNames[parseInt(parts[1]) - 1] + ' ' + parseInt(parts[2]) + ', ' + parts[0];
+        document.getElementById('date-display').textContent = displayDate;
+
+        // Re-render calendar to update selected highlight
+        renderCalendar();
+
+        // Reload page with service_id + date to fetch available slots from server
+        if (selectedServiceId) {
+            window.location.href = "{% url 'book' %}?service_id=" + selectedServiceId + "&date=" + dateStr;
+        }
+    }
+
+    document.getElementById('cal-prev').addEventListener('click', function () {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        renderCalendar();
+    });
+
+    document.getElementById('cal-next').addEventListener('click', function () {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderCalendar();
+    });
+
+    function selectTime(btn, timeValue) {
+        document.querySelectorAll('.time-slot-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('id_time').value = timeValue;
+
+        // Show confirm button & update step indicator
+        document.getElementById('confirm-btn').style.display = 'block';
+        document.getElementById('step2-dot').classList.remove('active');
+        document.getElementById('step2-dot').classList.add('done');
+        document.getElementById('step-line2').classList.add('done');
+        document.getElementById('step3-dot').classList.add('active');
+    }
+
+    // ─── Init on page load ──────────────────────────────────────
+    window.addEventListener('DOMContentLoaded', function () {
+        // Render the calendar
+        renderCalendar();
+
+        // Pre-select from URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlServiceId = urlParams.get('service_id');
+
+        if (urlServiceId) {
+            const preCard = document.querySelector('.service-card[data-service-id="' + urlServiceId + '"]');
+            if (preCard) {
+                selectService(preCard, parseInt(urlServiceId), true);
+            }
+        }
+
+        // Attach click listeners for service cards
+        document.querySelectorAll('.service-card').forEach(function (card) {
+            card.addEventListener('click', function () {
+                selectService(card, parseInt(card.dataset.serviceId), false);
+                // Navigate to same page with service_id to load slots for today
+                window.location.href = "{% url 'book' %}?service_id=" + card.dataset.serviceId + "&date=" + CHOSEN_DATE_STR;
+            });
+        });
+
+        // Change service button
+        document.getElementById('change-service-btn').addEventListener('click', changeService);
+    });
+</script>
+{% endblock %}

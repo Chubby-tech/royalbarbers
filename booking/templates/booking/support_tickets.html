@@ -1,0 +1,54 @@
+{% extends "booking/base.html" %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="section-title">🎫 Support Tickets</h2>
+    <div class="table-responsive">
+        <table class="table table-dark table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in tickets %}
+                <tr>
+                    <td>{{ ticket.id }}</td>
+                    <td>{{ ticket.customer.username }}</td>
+                    <td>
+                        {% if ticket.customer.profile.phone_number %}
+                            <a href="tel:{{ ticket.customer.profile.phone_number }}" style="color: #d4af37; text-decoration: none;">
+                                {{ ticket.customer.profile.phone_number }}
+                            </a>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ ticket.subject }}</td>
+                    <td>{{ ticket.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        {% if ticket.is_resolved %}
+                            <span class="badge bg-success">Resolved</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Open</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not ticket.is_resolved %}
+                            <a href="{% url 'resolve_ticket' ticket.id %}" class="btn btn-sm btn-outline-light">Mark Resolved</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center">No support tickets.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

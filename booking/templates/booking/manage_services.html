@@ -1,0 +1,17 @@
+{% extends "booking/base.html" %}
+{% block content %}
+<div class="container py-5">
+    <h2 class="section-title">Manage Services</h2>
+    <p class="text-muted">Use the Django admin for full service management. <a href="/admin/booking/service/" target="_blank" class="btn btn-outline-light btn-sm ms-2">Open Admin</a></p>
+    <div class="row">
+        {% for s in services %}
+        <div class="col-md-4 mb-3">
+            <div class="service-card">
+                <h5>{{ s.name }}</h5>
+                <p>₦{{ s.price }} | {{ s.duration }} min</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

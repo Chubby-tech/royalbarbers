@@ -1,0 +1,194 @@
+/* Google Fonts already loaded in base.html */
+:root {
+    --dark-bg: #0b0b0b;
+    --card-bg: #1a1a1a;
+    --gold: #d4af37;
+    --gold-hover: #e6c260;
+    --light-text: #f0f0f0;
+    --muted-text: #b0b0b0;
+}
+
+body {
+    background-color: #0b0b0b;
+    background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+    /* subtle wood texture */
+    color: var(--light-text);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold) !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.navbar .btn-outline-light {
+    border-color: var(--gold);
+    color: var(--gold);
+    transition: all 0.3s;
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: var(--gold);
+    color: #000;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.55) 100%),
+        url('https://images.unsplash.com/photo-1565647952915-9644fcd446a5?w=1200&q=80') center/cover no-repeat;
+    padding: 8rem 2rem;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+    margin-bottom: 2rem;
+    position: relative;
+    background-attachment: fixed;
+    /* optional parallax effect */
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    color: #ffffffcc;
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+}
+
+/* Service Category Title */
+.category-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+    padding-bottom: 0.3rem;
+    margin: 2rem 0 1.5rem;
+}
+
+/* Service Cards */
+.service-card {
+    background-color: var(--card-bg);
+    border: 1px solid #333;
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    overflow: hidden;
+    color: var(--light-text);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.25);
+    border-color: var(--gold);
+}
+
+.service-card .card-body {
+    padding: 1.5rem;
+}
+
+.service-card .card-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.duration {
+    color: var(--muted-text);
+    font-size: 0.9rem;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--gold);
+    border: none;
+    color: #000;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--gold-hover);
+    transform: scale(1.05);
+}
+
+/* Forms */
+.form-label {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #2a2a2a;
+    border-color: var(--gold);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+}
+
+/* Table */
+.table {
+    color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background-color: #2a2a2a;
+    border-bottom: 2px solid var(--gold);
+    color: var(--gold);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #1e1e1e;
+}
+
+.badge {
+    font-size: 0.85rem;
+}
+
+/* Footer */
+.footer {
+    background-color: rgba(0, 0, 0, 0.9);
+    border-top: 2px solid var(--gold);
+    color: var(--muted-text);
+    padding: 2rem 0;
+    margin-top: 4rem;
+    text-align: center;
+    font-size: 0.9rem;
+}

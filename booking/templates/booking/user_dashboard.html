@@ -1,0 +1,180 @@
+{% extends "booking/base.html" %}
+{% block content %}
+<div class="container py-5">
+    <!-- Profile Card -->
+    <div class="row mb-5">
+        <div class="col-lg-5 mx-auto">
+            <div class="booking-box text-center">
+                {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" alt="Profile Picture" class="rounded-circle mb-3"
+                    style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #d4af37;">
+                {% else %}
+                <img src="/static/booking/images/avatar1.jpg" alt="Default Avatar" class="rounded-circle mb-3"
+                    style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #d4af37;">
+                {% endif %}
+                <h4 class="text-gold">{{ request.user.get_full_name|default:request.user.username }}</h4>
+                <!-- brighter text -->
+                <p style="color: #dddddd; margin-bottom: 5px;">{{ request.user.email }}</p>
+                <p style="color: #dddddd;">{{ profile.phone_number|default:"No phone" }}</p>
+                <a href="{% url 'edit_profile' %}" class="btn btn-outline-light btn-sm mt-3">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Appointments -->
+    <h2 class="section-title">My Appointments</h2>
+    <div class="row mb-5">
+        <div class="col-12">
+            <h4 class="text-gold">Upcoming</h4>
+            {% if upcoming %}
+            <div class="table-responsive">
+                <table class="table table-dark table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th></th> <!-- new column for actions -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in upcoming %}
+                        <tr>
+                            <td>{{ appt.date }}</td>
+                            <td>{{ appt.time }}</td>
+                            <td>{{ appt.service.name }}</td>
+                            <td>
+                                <span
+                                    class="badge bg-{% if appt.status == 'approved' %}success{% elif appt.status == 'rejected' or appt.status == 'cancelled' %}danger{% else %}warning text-dark{% endif %}">
+                                    {{ appt.status|title }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if appt.status == 'pending' or appt.status == 'approved' %}
+                                <a href="{% url 'cancel_appointment' appt.id %}" class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Cancel this appointment?')">
+                                    Cancel
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+           <p class="text-muted">No upcoming appointments. <a href="{% url 'book' %}" class="btn btn-outline-light btn-sm ms-2">Book one now</a></p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <h4 class="text-gold">Past Appointments</h4>
+            {% if past %}
+            <div class="table-responsive">
+                <table class="table table-dark table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Service</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in past %}
+                        <tr>
+                            <td>{{ appt.date }}</td>
+                            <td>{{ appt.time }}</td>
+                            <td>{{ appt.service.name }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">No past appointments.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Rate Your Experience (unchanged) -->
+    <div class="row">
+        <div class="col-md-6">
+            <h4 class="text-gold">Rate Your Experience</h4>
+            <form method="post" action="{% url 'submit_review' %}" id="review-form">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Your Rating</label>
+                    <div class="star-rating">
+                        <input type="hidden" name="rating" id="rating-value" value="5">
+                        {% for i in "12345" %}
+                        <span class="star" data-value="{{ forloop.counter }}">★</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="review-comment">Comment (optional)</label>
+                    <textarea name="comment" id="review-comment" class="form-control dark-textarea" rows="4"
+                        placeholder="Share your experience..."></textarea>
+                </div>
+                <button type="submit" class="book-btn mt-3">Submit Review</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Star rating JS (keep as before) -->
+<script>
+    const stars = document.querySelectorAll('.star');
+    const hiddenRating = document.getElementById('rating-value');
+    function highlightStars(value) {
+        stars.forEach(star => {
+            const starValue = parseInt(star.getAttribute('data-value'));
+            if (starValue <= value) { star.classList.add('active'); }
+            else { star.classList.remove('active'); }
+        });
+    }
+    stars.forEach(star => {
+        star.addEventListener('click', function () {
+            const value = parseInt(this.getAttribute('data-value'));
+            hiddenRating.value = value;
+            highlightStars(value);
+        });
+        star.addEventListener('mouseenter', function () {
+            const value = parseInt(this.getAttribute('data-value'));
+            highlightStars(value);
+        });
+    });
+    document.querySelector('.star-rating').addEventListener('mouseleave', function () {
+        highlightStars(parseInt(hiddenRating.value));
+    });
+    highlightStars(parseInt(hiddenRating.value));
+</script>
+<style>
+    .star-rating {
+        display: flex;
+        gap: 8px;
+        font-size: 2rem;
+    }
+
+    .star {
+        color: #555;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .star.active,
+    .star:hover {
+        color: #d4af37;
+    }
+
+    .dark-textarea {
+        background: #1a1a1a !important;
+        border: 1px solid #333 !important;
+        color: white !important;
+        border-radius: 8px;
+    }
+</style>
+{% endblock %}

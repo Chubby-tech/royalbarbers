@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Royal BarberShop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap (only for grid/utilities, we'll override most) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts: Cinzel & Outfit -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0a0c;
+            color: #f3f3f4;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar – glassmorphism */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background: rgba(10, 10, 12, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar a {
+            color: #f3f3f4;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #c5a059;
+            letter-spacing: 3px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 22px;
+            color: #c5a059;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(243, 243, 244, 0.8);
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 8px 0;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: #c5a059;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #c5a059;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links .btn-outline-light {
+            text-decoration: none;
+            color: #c5a059;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 13px;
+            transition: 0.3s;
+            background: transparent;
+        }
+
+        .nav-links .btn-outline-light:hover {
+            background: #c5a059;
+            color: #0a0a0c;
+            border-color: #c5a059;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.2);
+        }
+
+        .nav-user {
+            color: rgba(243, 243, 244, 0.6);
+            margin-right: 5px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Auth card styles (used in login/register) */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+            background: #0a0a0c;
+        }
+
+        .auth-card {
+            width: 440px;
+            padding: 50px;
+            border-radius: 4px;
+            background: #121215;
+            border: 1px solid rgba(197, 160, 89, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            animation: fadeUp 1s ease;
+        }
+
+        .auth-card h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+            text-align: center;
+            color: #c5a059;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .auth-card p {
+            text-align: center;
+            color: rgba(243, 243, 244, 0.6);
+            font-size: 14px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            outline: none;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #f3f3f4;
+            font-size: 15px;
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .form-group input:focus {
+            border-color: #c5a059;
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #c5a059, #e5c385);
+            color: #0a0a0c;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(197, 160, 89, 0.35);
+        }
+
+        .auth-link {
+            margin-top: 25px;
+            text-align: center;
+            color: rgba(243, 243, 244, 0.6);
+            font-size: 14px;
+        }
+
+        .auth-link a {
+            color: #c5a059;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .auth-link a:hover {
+            color: #e5c385;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            transition: 0.4s;
+            color: white;
+            /* Ensure all text is white */
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Service card inner text styles */
+        .service-card .card-title {
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .service-card .duration {
+            color: #bbbbbb;
+            /* Secondary text */
+            font-size: 0.9rem;
+        }
+
+        .service-card .price {
+            color: #d4af37;
+            /* Gold */
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .booking-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .booking-box input,
+        .booking-box select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .booking-box input:focus,
+        .booking-box select:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, #d4af37, #f5d76e);
+            color: black;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            transform: scale(1.03);
+        }
+
+        section {
+            padding: 100px 80px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #d4af37;
+            margin: 1rem auto;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .auth-card {
+                width: 90%;
+                padding: 30px;
+            }
+
+            * {
+                scroll-behavior: smooth;
+                transition: all 0.3s ease;
+            }
+        }
+
+        .hero {
+            height: 100vh;
+            background: url('/static/booking/images/hero.jpg') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-left: 80px;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 700;
+            color: #d4af37;
+            /* gold instead of white */
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.7);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            color: #f0e6d2;
+            /* warm light gold-white */
+            font-size: 20px;
+            line-height: 1.7;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+        }
+
+        .book-btn {
+            display: inline-block;
+            margin-top: 30px;
+            background: linear-gradient(45deg, #d4af37, #f5d76e);
+            color: black;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .feature-box p {
+            color: #dddddd !important;
+            /* light grey, forced to be visible */
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .feature-box h5 {
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: #dddddd;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Gallery – 2x2 grid */
+        .gallery-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* two equal columns */
+            gap: 20px;
+            /* space between images */
+            justify-items: center;
+            /* center images inside their cells */
+            align-items: start;
+            max-width: 900px;
+            /* optional: prevents gallery from getting too wide */
+            margin: 0 auto;
+            /* center the grid on the page */
+        }
+
+        .gallery-strip img {
+            width: 100%;
+            /* fill the column */
+            max-width: 400px;
+            /* but never exceed 400px */
+            height: 280px;
+            /* uniform height */
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .gallery-strip img:hover {
+            border-color: #d4af37;
+            transform: scale(1.03);
+        }
+
+        @media (max-width: 768px) {
+            .gallery-strip {
+                grid-template-columns: 1fr;
+                /* stack images on small screens */
+            }
+
+            .gallery-strip img {
+                max-width: 100%;
+                height: 250px;
+            }
+        }
+
+        /* Dropdown inside glass card */
+        .booking-box select {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            appearance: none;
+            /* remove default arrow */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 20px;
+            cursor: pointer;
+        }
+
+        .booking-box select option {
+            background: #1a1a1a;
+            /* dark background for dropdown options */
+            color: white;
+            padding: 10px;
+        }
+
+        .booking-box select:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            outline: none;
+        }
+
+        /* Star Rating Widget */
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+            font-size: 2rem;
+        }
+
+        .star-radio {
+            display: none;
+        }
+
+        .star-label {
+            color: #555;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .star-radio:checked~.star-label,
+        .star-label:hover,
+        .star-label:hover~.star-label {
+            color: #d4af37;
+        }
+
+        .dark-textarea {
+            background: #1a1a1a !important;
+            border: 1px solid #333 !important;
+            color: white !important;
+            border-radius: 8px;
+        }
+
+        .dark-textarea:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Force all tables to be dark */
+        table {
+            color: #f3f3f4 !important;
+            background-color: #121215 !important;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        table th {
+            color: #d4af37 !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid rgba(197, 160, 89, 0.2) !important;
+            padding: 14px 16px;
+        }
+
+        table td {
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(197, 160, 89, 0.08);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.08);
+        }
+
+        table tbody tr:hover {
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        form input,
+        form select,
+        form textarea {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .text-muted {
+            color: #cccccc !important;
+        }
+
+        /* For the profile card paragraphs */
+        .booking-box p {
+            color: #dddddd;
+        }
+        .star-rank { display: flex; gap: 4px; cursor: pointer; }
+        .rank-star { color: #555; font-size: 1.2rem; transition: color 0.2s; }
+        .rank-star.active, .rank-star:hover { color: #d4af37; }
+    </style>
+    {% block extra_css %}{% endblock %}
+
+</head>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo"><i class="fa-solid fa-scissors"></i> ROYAL</a>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            {% if user.is_authenticated %}
+            <!-- Everyone gets this -->
+            {% if not user.is_staff %}
+            <a href="{% url 'book' %}" class="btn-outline-light">Book Now</a>
+            {% endif %}
+
+            {% if user.is_staff %}
+            <a href="{% url 'staff_profile' %}" class="btn-outline-light">My Dashboard</a>
+            {% else %}
+            <a href="{% url 'user_dashboard' %}" class="btn-outline-light">My Dashboard</a>
+            {% endif %}
+
+            <a href="{% url 'contact_support' %}" class="btn-outline-light">💬 Support</a>
+            {% if user.is_staff %}
+             <a href="{% url 'support_tickets' %}" class="btn-outline-light">🎫 Tickets</a>
+            {% endif %}
+
+            {% if user.is_staff %}
+            <a href="{% url 'dashboard' %}" class="btn-outline-light">Appointments</a>
+            {% if user.is_superuser %}
+            <a href="{% url 'admin_analytics' %}" class="btn-outline-light">📊 Analytics</a>
+            <a href="{% url 'manage_staff' %}" class="btn-outline-light">👥 Staff</a>
+            <a href="{% url 'manage_services' %}" class="btn-outline-light">💈 Services</a>
+            {% endif %}
+            {% endif %}
+
+            <span class="nav-user">👤 {{ user.username }}</span>
+            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-outline-light"
+                    style="background: transparent; outline: none; box-shadow: none; cursor: pointer;">Logout</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}" class="btn-outline-light">Login</a>
+            <a href="{% url 'register' %}" class="btn-outline-light">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Royal BarberShop — Premium Grooming. | 📍 Eziobodo, Owerri West, Imo State. | 📞 +234 916 140 2555
+    </footer>
+
+</body>
+
+</html>

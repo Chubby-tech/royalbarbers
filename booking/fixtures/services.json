@@ -1,0 +1,121 @@
+[
+    {
+        "model": "booking.servicecategory",
+        "pk": 1,
+        "fields": {
+            "name": "Core Hair Services"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 2,
+        "fields": {
+            "name": "Beard Services"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 3,
+        "fields": {
+            "name": "Colour & Enhancement"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 4,
+        "fields": {
+            "name": "Treatment & Care"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 5,
+        "fields": {
+            "name": "Grooming & Body Care"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 6,
+        "fields": {
+            "name": "Premium Packages"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 7,
+        "fields": {
+            "name": "Optional Modern Add-ons"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 1,
+        "fields": {
+            "category": 1,
+            "name": "Haircut",
+            "duration": 30,
+            "price": 25.00
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 2,
+        "fields": {
+            "category": 1,
+            "name": "Hair + Beard Combo",
+            "duration": 45,
+            "price": 35.00
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 3,
+        "fields": {
+            "category": 1,
+            "name": "Head Shave (Clean Bald Cut)",
+            "duration": 25,
+            "price": 20.00
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 4,
+        "fields": {
+            "category": 2,
+            "name": "Beard Trim",
+            "duration": 15,
+            "price": 15.00
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 5,
+        "fields": {
+            "category": 2,
+            "name": "Hot Towel Shave",
+            "duration": 30,
+            "price": 30.00
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 6,
+        "fields": {
+            "category": 6,
+            "name": "VIP Grooming Package",
+            "duration": 60,
+            "price": 60.00
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 7,
+        "fields": {
+            "category": 7,
+            "name": "Home Service Appointment",
+            "duration": 45,
+            "price": 50.00
+        }
+    }
+]

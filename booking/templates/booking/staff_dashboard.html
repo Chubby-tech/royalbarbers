@@ -1,0 +1,39 @@
+{% extends "booking/base.html" %}
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-5 mx-auto">
+            <div class="booking-box text-center">
+                {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" alt="Profile Picture" class="rounded-circle mb-3"
+                    style="width: 130px; height: 130px; object-fit: cover; border: 3px solid #d4af37;">
+                {% else %}
+                <img src="/static/booking/images/avatar1.jpg" alt="Default Avatar" class="rounded-circle mb-3"
+                    style="width: 130px; height: 130px; object-fit: cover; border: 3px solid #d4af37;">
+                {% endif %}
+                <h3 class="text-gold">{{ request.user.get_full_name|default:request.user.username }}</h3>
+                <p class="text-muted mb-1">{{ request.user.email }}</p>
+                <p class="text-muted">{{ profile.phone_number|default:"No phone" }}</p>
+
+                <div class="d-flex justify-content-center gap-4 mt-4">
+                    <div class="text-center">
+                        <h5 class="text-gold">Status</h5>
+                        <span
+                            class="badge {% if request.user.is_active %}bg-success{% else %}bg-danger{% endif %} fs-6">
+                            {{ request.user.is_active|yesno:"Active,Inactive" }}
+                        </span>
+                    </div>
+                    <div class="text-center">
+                        <h5 class="text-gold">Rank</h5>
+                        <span class="badge bg-warning text-dark fs-6">
+                            {{ profile.staff_rank|default:"Not set" }}
+                        </span>
+                    </div>
+                </div>
+
+                <a href="{% url 'edit_profile' %}" class="btn btn-outline-light btn-sm mt-4">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,337 @@
+[
+    {
+        "model": "booking.servicecategory",
+        "pk": 1,
+        "fields": {
+            "name": "Core Hair Services"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 2,
+        "fields": {
+            "name": "Beard Services"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 3,
+        "fields": {
+            "name": "Colour & Enhancement"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 4,
+        "fields": {
+            "name": "Treatment & Care"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 5,
+        "fields": {
+            "name": "Grooming & Body Care"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 6,
+        "fields": {
+            "name": "Premium Packages"
+        }
+    },
+    {
+        "model": "booking.servicecategory",
+        "pk": 7,
+        "fields": {
+            "name": "Optional Modern Add-ons"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 1,
+        "fields": {
+            "category": 1,
+            "name": "Haircut",
+            "duration": 30,
+            "price": "2000.00",
+            "image_url": "https://images.unsplash.com/photo-1618376645601-5a8b88a6cffe?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 2,
+        "fields": {
+            "category": 1,
+            "name": "Hair + Beard combo",
+            "duration": 45,
+            "price": "2500.00",
+            "image_url": "https://images.unsplash.com/photo-1562003388-7b5f5f95f6c8?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 3,
+        "fields": {
+            "category": 1,
+            "name": "Head shave (clean bald cut)",
+            "duration": 25,
+            "price": "1500.00",
+            "image_url": "https://images.unsplash.com/photo-1598331668826-0ffbe877b0c5?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 4,
+        "fields": {
+            "category": 1,
+            "name": "Hair wash",
+            "duration": 15,
+            "price": "5000.00",
+            "image_url": "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 5,
+        "fields": {
+            "category": 1,
+            "name": "Hair styling / finishing",
+            "duration": 20,
+            "price": "7000.00",
+            "image_url": "https://images.unsplash.com/photo-1599351431202-596416c8a9a6?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 6,
+        "fields": {
+            "category": 2,
+            "name": "Beard trim",
+            "duration": 15,
+            "price": "1000.00",
+            "image_url": "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 7,
+        "fields": {
+            "category": 2,
+            "name": "Beard shaping / carving",
+            "duration": 20,
+            "price": "2000.00",
+            "image_url": "https://images.unsplash.com/photo-1517832606297-7aa45a4a10a6?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 8,
+        "fields": {
+            "category": 2,
+            "name": "Full beard grooming",
+            "duration": 30,
+            "price": "3000.00",
+            "image_url": "https://images.unsplash.com/photo-1622296089863-2e0f5e5bd4f6?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 9,
+        "fields": {
+            "category": 2,
+            "name": "Hot towel shave (luxury straight razor shave)",
+            "duration": 30,
+            "price": "5000.00",
+            "image_url": "https://images.unsplash.com/photo-1599351431202-596416c8a9a6?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 10,
+        "fields": {
+            "category": 3,
+            "name": "Hair dye (basic colouring)",
+            "duration": 45,
+            "price": "4000.00",
+            "image_url": "https://images.unsplash.com/photo-1560179406-90b79c8c75b1?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 11,
+        "fields": {
+            "category": 3,
+            "name": "Beard dye",
+            "duration": 25,
+            "price": "3000.00",
+            "image_url": "https://images.unsplash.com/photo-1586962397647-fa2384e73ac3?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 12,
+        "fields": {
+            "category": 3,
+            "name": "Hair + beard dye combo",
+            "duration": 60,
+            "price": "5000.00",
+            "image_url": "https://images.unsplash.com/photo-1560179406-90b79c8c75b1?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 13,
+        "fields": {
+            "category": 3,
+            "name": "Highlights / streak colouring",
+            "duration": 60,
+            "price": "6000.00",
+            "image_url": "https://images.unsplash.com/photo-1599351431202-596416c8a9a6?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 14,
+        "fields": {
+            "category": 4,
+            "name": "Scalp treatment",
+            "duration": 30,
+            "price": "7000.00",
+            "image_url": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 15,
+        "fields": {
+            "category": 4,
+            "name": "Hair therapy treatment",
+            "duration": 35,
+            "price": "10000.00",
+            "image_url": "https://images.unsplash.com/photo-1560179406-90b79c8c75b1?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 16,
+        "fields": {
+            "category": 4,
+            "name": "Deep conditioning wash",
+            "duration": 20,
+            "price": "12000.00",
+            "image_url": "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 17,
+        "fields": {
+            "category": 4,
+            "name": "Anti-hair loss treatment",
+            "duration": 40,
+            "price": "15000.00",
+            "image_url": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 18,
+        "fields": {
+            "category": 5,
+            "name": "Manicure",
+            "duration": 30,
+            "price": "5000.00",
+            "image_url": "https://images.unsplash.com/photo-1600699449109-3ee6f156e49e?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 19,
+        "fields": {
+            "category": 5,
+            "name": "Pedicure",
+            "duration": 40,
+            "price": "5000.00",
+            "image_url": "https://images.unsplash.com/photo-1582095133404-3e0dee1e0a23?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 20,
+        "fields": {
+            "category": 5,
+            "name": "Facial treatment",
+            "duration": 25,
+            "price": "5000.00",
+            "image_url": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 21,
+        "fields": {
+            "category": 6,
+            "name": "VIP Grooming Package",
+            "duration": 75,
+            "price": "15000.00",
+            "image_url": "https://images.unsplash.com/photo-1599351431202-596416c8a9a6?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 22,
+        "fields": {
+            "category": 6,
+            "name": "Executive Package",
+            "duration": 60,
+            "price": "20000.00",
+            "image_url": "https://images.unsplash.com/photo-1562003388-7b5f5f95f6c8?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 23,
+        "fields": {
+            "category": 6,
+            "name": "Royal Treatment Package",
+            "duration": 120,
+            "price": "30000.00",
+            "image_url": "https://images.unsplash.com/photo-1598331668826-0ffbe877b0c5?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 24,
+        "fields": {
+            "category": 7,
+            "name": "Home service appointment",
+            "duration": 45,
+            "price": "20000.00",
+            "image_url": "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 25,
+        "fields": {
+            "category": 7,
+            "name": "Express 30-minute haircut",
+            "duration": 30,
+            "price": "10000.00",
+            "image_url": "https://images.unsplash.com/photo-1618376645601-5a8b88a6cffe?w=600&q=80"
+        }
+    },
+    {
+        "model": "booking.service",
+        "pk": 26,
+        "fields": {
+            "category": 7,
+            "name": "Student discount service",
+            "duration": 30,
+            "price": "1500.00",
+            "image_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"
+        }
+    }
+]
